@@ -2,7 +2,7 @@
 local ColorUi = {}
 ColorUi.__index = ColorUi
 
-local VERSION = "v0.5.0"
+local VERSION = "v1.0.0"
 local HORIZONTAL_PAD = 10
 
 local STATE = {

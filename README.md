@@ -30,33 +30,31 @@ The following actions can be executed:
 
 ## Installation
 ### Color screen Radios
-Copy the file `LogManager.lua` to the folder `/SCRIPTS/TOOLS` on your transmitter.
-Copy the files `colorui.lua`, `logfile.lua`, `logfiles.lua` and `uimodel.lua`
+Copy the files `colorui.lua`, `logfile.lua`, `logfiles.lua`, `main.lua` and `uimodel.lua`
 to the folder `/SCRIPTS/TOOLS/LogManager`
 The structure on your SD card should look like this afterwards:
 ```
 /TOOLS
-    LogManager.lua
     :
     /LogManager
         colorui.lua
         logfile.lua
         logfiles.lua
+        main.lua
         uimodel.lua
 ```
 ### Black and white screen Radios
-Copy the file `LogManager.lua` to the folder `/SCRIPTS/TOOLS` on your transmitter.
-Copy the files `bwui.lua`, `logfile.lua`, `logfiles.lua`, `selector.lua` and `uimodel.lua`
+Copy the files `bwui.lua`, `logfile.lua`, `logfiles.lua`, `m̀ain.lua`, `selector.lua` and `uimodel.lua`
 to the folder `/SCRIPTS/TOOLS/LogManager`
 The structure on your SD card should look like this afterwards:
 ```
 /TOOLS
-    LogManager.lua
     :
     /LogManager
         bwui.lua
         logfile.lua
         logfiles.lua
+        main.lua
         selector.lua
         uimodel.lua
 ```

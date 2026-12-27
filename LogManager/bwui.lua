@@ -1,6 +1,6 @@
-local Selector = loadfile("/SCRIPTS/TOOLS/LogManager/selector.lua")()
+local Selector = loadScript("/SCRIPTS/TOOLS/LogManager/selector.lua")()
 
-local VERSION_STRING = "v0.5.0"
+local VERSION_STRING = "v1.0.0"
 
 local LOG_DIR = "/LOGS"
 

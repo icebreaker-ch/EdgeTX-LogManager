@@ -1,5 +1,5 @@
 -- Class LogFiles
-local LogFile = loadfile("/SCRIPTS/TOOLS/LogManager/logfile.lua")()
+local LogFile = loadScript("/SCRIPTS/TOOLS/LogManager/logfile.lua")()
 
 local LOG_DIR = "/LOGS"
 local LOGFILE_PATTERN = "(.*)%-(%d%d%d%d%-%d%d%-%d%d)%-(%d%d%d%d%d%d)%.csv$"
