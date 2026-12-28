@@ -63,6 +63,10 @@ function UiModel:setModelOption(index)
     self.selectedModelOption = index
 end
 
+function UiModel:getDeleteOptions()
+    return self.deleteOptions
+end
+
 function UiModel:getDeleteOption()
     return self.selectedDeleteOption
 end
