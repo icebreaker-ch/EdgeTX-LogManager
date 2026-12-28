@@ -2,8 +2,8 @@
 local ColorUi = {}
 ColorUi.__index = ColorUi
 
-local VERSION = "v1.0.0"
-local HORIZONTAL_PAD = 10
+local VERSION = "v0.6.0"
+local PAD = 10
 
 local STATE = {
     IDLE = 0,
@@ -84,11 +84,11 @@ function ColorUi:updateUi()
         })
     elseif self.state == STATE.DELETING then
         local width = 0
+        local deletedFiles = self.deletePos - 1
         self.progressInfo:set({
-            text = string.format("File: %d/%d Bytes: %d", self.deletePos, #self.deleteQueue,
-                self.deletedBytes)
+            text = string.format("File: %d/%d Bytes: %d", deletedFiles, #self.deleteQueue, self.deletedBytes)
         })
-        width = (LCD_W - 2 * HORIZONTAL_PAD) * self.deletePos / #self.deleteQueue
+        width = (LCD_W - 2 * PAD) * deletedFiles / #self.deleteQueue
         self.progressBar:set({ w = width })
     end
 end
@@ -103,23 +103,26 @@ function ColorUi:onDeleteOptionChange(index)
     self.state = STATE.OPTION_CHANGED
 end
 
-function ColorUi:redraw()
-    local ROW = { 10, 35, 75, 115, 155, 190 }
+function ColorUi:newBox(page)
+    return page:box({flexFlow = lvgl.FLOW_ROW, flexPad = lvgl.PAD_LARGE, borderPad = 0 })
+end
 
+function ColorUi:redraw()
     lvgl.clear();
 
-    local page = lvgl.page({ title = string.format("Log Manager %s", VERSION) })
+    local page = lvgl.page({
+        title = string.format("Log Manager %s", VERSION),
+        align = LEFT,
+        flexFlow = lvgl.FLOW_COLUMN,
+        borderPad = PAD
+    })
 
     local fileCount = self.logFiles:getFileCount()
     local modelCount = self.logFiles:getModelCount()
 
-    page:label({
-        x = HORIZONTAL_PAD,
-        y = ROW[1],
-        text = "Found " .. fileCount .. " logfiles for " .. modelCount .. " models"
-    })
+    page:label({ text = "Found " .. fileCount .. " logfiles for " .. modelCount .. " models" })
 
-    local modelBox = page:box({ x = HORIZONTAL_PAD, y = ROW[2], flexFlow = lvgl.FLOW_ROW, flexPad = lvgl.PAD_LARGE })
+    local modelBox = self:newBox(page)
     modelBox:label({ text = "Select Model(s):" })
     modelBox:choice({
         title = "Model",
@@ -129,7 +132,7 @@ function ColorUi:redraw()
     })
     self.labelLogCount = modelBox:label({})
 
-    local logFilesBox = page:box({ x = HORIZONTAL_PAD, y = ROW[3], flexFlow = lvgl.FLOW_ROW, flexPad = lvgl.PAD_LARGE })
+    local logFilesBox = self:newBox(page)
     logFilesBox:label({ text = "Select Logfiles:" })
     logFilesBox:choice({
         title = "Action",
@@ -139,16 +142,15 @@ function ColorUi:redraw()
     })
     self.labelDeleteCount = logFilesBox:label({})
 
-    local progressBox = page:box({ x = HORIZONTAL_PAD, y = ROW[4], flexFlow = lvgl.FLOW_ROW, flexPad = lvgl.PAD_LARGE })
+    local progressBox = self:newBox(page)
     progressBox:label({ text = "Progress:" })
     self.progressInfo = progressBox:label({ text = "" })
 
-    self.progressBar = page:rectangle({ x = HORIZONTAL_PAD, y = ROW[5], w = 0, h = 20, filled = true })
+    self.progressBar = page:rectangle({w = 0, h = 20, filled = true })
 
-    local buttonBox = page:box({ x = HORIZONTAL_PAD, y = ROW[6], flexFlow = lvgl.FLOW_ROW, flexPad = lvgl.PAD_LARGE })
-    buttonBox:button({ w = 100, text = "Exit", press = function() self.exitCode = 1 end })
+    local buttonBox = self:newBox(page)
+    buttonBox:button({text = "Exit", press = function() self.exitCode = 1 end })
     buttonBox:button({
-        w = 100,
         text = "Delete Logs",
         press = function() self:onDeleteLogsPressed() end,
         active = function() return #self:getFilesToDelete() > 0 end
@@ -170,6 +172,11 @@ end
 function ColorUi:handleFilesChanged()
     self.logFiles:read()
     self.uiModel:update(self.logFiles)
+    print("FILE-COUNT")
+    print(self.logFiles:getFileCount())
+    print("MODEL-COUNT")
+    print(self.logFiles:getModelCount())
+
     self:updateUi()
     self.state = STATE.IDLE
 end

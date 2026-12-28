@@ -40,6 +40,7 @@ function UiModel:update(logFiles)
     for _, v in pairs(logFiles:getModels()) do
         self.modelOptions[#self.modelOptions + 1] = v
     end
+    self.selectedModelOption = UiModel.OPTION_ALL_MODELS
 end
 
 function UiModel:getSelectedModel()
